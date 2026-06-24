@@ -1,0 +1,19 @@
+subscription_id         = "00000000-0000-0000-0000-000000000000"
+dns_zone_name           = "apps.example.com"
+dns_resource_group_name = "rg-dns-example"
+repo_url                = "https://github.com/example/azure-full-gitops-aks-argo.git"
+repo_revision           = "main"
+
+infra_state = {
+  resource_group_name  = "rg-tfstate-example"
+  storage_account_name = "sttfstateexample"
+  container_name       = "tfstate-infra"
+  key                  = "dev.terraform.tfstate"
+}
+
+cluster_state = {
+  resource_group_name  = "rg-tfstate-example"
+  storage_account_name = "sttfstateexample"
+  container_name       = "tfstate-cluster"
+  key                  = "dev.terraform.tfstate"
+}

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: azure-platform-bootstrap
+description: Azure Gateway API, DNS, and TLS bootstrap resources
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

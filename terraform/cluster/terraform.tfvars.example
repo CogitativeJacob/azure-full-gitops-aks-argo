@@ -1,0 +1,17 @@
+subscription_id         = "00000000-0000-0000-0000-000000000000"
+tenant_id               = "11111111-1111-1111-1111-111111111111"
+environment             = "dev"
+location                = "eastus2"
+resource_group_name     = "rg-platform-dev"
+dns_zone_name           = "apps.example.com"
+dns_resource_group_name = "rg-dns-example"
+argocd_repo_url         = "https://github.com/example/azure-full-gitops-aks-argo.git"
+argocd_repo_username    = "git"
+argocd_repo_password    = "<replace-me-use-external-secret-in-real-life>"
+
+infra_state = {
+  resource_group_name  = "rg-tfstate-example"
+  storage_account_name = "sttfstateexample"
+  container_name       = "tfstate-infra"
+  key                  = "dev.terraform.tfstate"
+}

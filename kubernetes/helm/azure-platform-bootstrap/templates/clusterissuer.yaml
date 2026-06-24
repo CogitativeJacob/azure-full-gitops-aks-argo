@@ -1,0 +1,21 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-azuredns
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: {{ .Values.spec.clusterIssuer.email | quote }}
+    privateKeySecretRef:
+      name: letsencrypt-azuredns-account-key
+    solvers:
+      - dns01:
+          azureDNS:
+            subscriptionID: {{ .Values.spec.clusterIssuer.subscriptionID | quote }}
+            resourceGroupName: {{ .Values.spec.clusterIssuer.resourceGroupName | quote }}
+            hostedZoneName: {{ .Values.spec.clusterIssuer.hostedZoneName | quote }}
+            environment: AzurePublicCloud
+            managedIdentity:
+              clientID: {{ .Values.spec.clusterIssuer.clientID | quote }}

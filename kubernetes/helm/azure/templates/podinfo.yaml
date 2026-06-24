@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "6"
+  {{- include "azure.finalizer" . | nindent 2 }}
+spec:
+  project: default
+  source:
+    repoURL: https://stefanprodan.github.io/podinfo
+    chart: podinfo
+    targetRevision: 6.10.2
+    helm:
+      releaseName: podinfo
+      values: |
+        httpRoute:
+          enabled: true
+          parentRefs:
+            - name: apps-gw
+              namespace: default
+          hostnames:
+            - podinfo.{{ .Values.spec.clusterIssuer.hostedZoneName }}
+          rules:
+            - matches:
+                - path:
+                    type: PathPrefix
+                    value: /
+  destination:
+    server: {{ .Values.spec.destination.server }}
+    namespace: default
+{{ include "azure.syncPolicy" (dict "syncOptions" (list "CreateNamespace=true" "ServerSideApply=true")) | indent 2 }}

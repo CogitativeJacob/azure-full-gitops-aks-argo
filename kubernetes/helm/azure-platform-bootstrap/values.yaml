@@ -1,0 +1,9 @@
+spec:
+  clusterIssuer:
+    subscriptionID: 00000000-0000-0000-0000-000000000000
+    resourceGroupName: rg-dns-example
+    clientID: 33333333-3333-3333-3333-333333333333
+    hostedZoneName: apps.example.com
+    email: platform@example.com
+  alb:
+    subnetId: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Network/virtualNetworks/example/subnets/snet-agc-alb

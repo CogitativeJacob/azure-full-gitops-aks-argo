@@ -1,0 +1,10 @@
+apiVersion: alb.networking.azure.io/v1
+kind: ApplicationLoadBalancer
+metadata:
+  name: platform-alb
+  namespace: default
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  associations:
+    - {{ .Values.spec.alb.subnetId | quote }}

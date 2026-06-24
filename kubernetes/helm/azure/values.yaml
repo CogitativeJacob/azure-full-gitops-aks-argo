@@ -1,0 +1,20 @@
+repo:
+  url: https://github.com/example/azure-full-gitops-aks-argo.git
+  revision: main
+
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+  clusterIssuer:
+    subscriptionID: 00000000-0000-0000-0000-000000000000
+    resourceGroupName: rg-dns-example
+    clientID: 33333333-3333-3333-3333-333333333333
+    hostedZoneName: apps.example.com
+    email: platform@example.com
+  alb:
+    subnetId: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example/providers/Microsoft.Network/virtualNetworks/example/subnets/snet-agc-alb
+  psql:
+    clientId: 44444444-4444-4444-4444-444444444444
+    fqdn: psql-dev-gitops.postgres.database.azure.com
+    dbName: appdb
+    dbUser: uami-dev-psql-workload

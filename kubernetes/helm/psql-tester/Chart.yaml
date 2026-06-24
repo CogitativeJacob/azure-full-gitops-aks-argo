@@ -1,0 +1,6 @@
+apiVersion: v2
+name: psql-tester
+description: Tiny AKS workload that tests PostgreSQL access through Azure Workload Identity
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

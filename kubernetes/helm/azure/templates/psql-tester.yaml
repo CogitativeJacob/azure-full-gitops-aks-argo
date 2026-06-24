@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: psql-tester
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "10"
+  {{- include "azure.finalizer" . | nindent 2 }}
+spec:
+  project: default
+  source:
+    path: kubernetes/helm/psql-tester
+    repoURL: {{ .Values.repo.url }}
+    targetRevision: {{ .Values.repo.revision }}
+    helm:
+      values: |
+        psql:
+          fqdn: {{ .Values.spec.psql.fqdn | quote }}
+          clientId: {{ .Values.spec.psql.clientId | quote }}
+          dbName: {{ .Values.spec.psql.dbName | quote }}
+          dbUser: {{ .Values.spec.psql.dbUser | quote }}
+        httpRoute:
+          hostnames:
+            - psql-tester.{{ .Values.spec.clusterIssuer.hostedZoneName }}
+  destination:
+    namespace: default
+    server: {{ .Values.spec.destination.server }}
+{{ include "azure.syncPolicy" (dict "syncOptions" (list "CreateNamespace=true" "ServerSideApply=true")) | indent 2 }}

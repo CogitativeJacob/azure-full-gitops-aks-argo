@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: psql-tester
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: psql-tester
+  template:
+    metadata:
+      labels:
+        app: psql-tester
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: {{ .Values.serviceAccount.name }}
+      initContainers:
+        - name: install-deps
+          image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+          command:
+            - sh
+            - -c
+            - pip install flask azure-identity psycopg2-binary -t /tmp/site-packages
+          volumeMounts:
+            - name: site-packages
+              mountPath: /tmp/site-packages
+      containers:
+        - name: app
+          image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+          command:
+            - python
+            - /app/app.py
+          env:
+            - name: DB_FQDN
+              value: {{ .Values.psql.fqdn | quote }}
+            - name: AZURE_CLIENT_ID
+              value: {{ .Values.psql.clientId | quote }}
+            - name: DB_NAME
+              value: {{ .Values.psql.dbName | quote }}
+            - name: DB_USER
+              value: {{ .Values.psql.dbUser | quote }}
+            - name: PYTHONPATH
+              value: /tmp/site-packages
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: app-code
+              mountPath: /app
+            - name: site-packages
+              mountPath: /tmp/site-packages
+      volumes:
+        - name: app-code
+          configMap:
+            name: psql-tester-app
+        - name: site-packages
+          emptyDir: {}

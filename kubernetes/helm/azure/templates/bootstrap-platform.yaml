@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bootstrap-platform
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+  {{- include "azure.finalizer" . | nindent 2 }}
+spec:
+  destination:
+    namespace: default
+    server: {{ .Values.spec.destination.server }}
+  project: default
+  source:
+    path: kubernetes/helm/azure-platform-bootstrap
+    repoURL: {{ .Values.repo.url }}
+    targetRevision: {{ .Values.repo.revision }}
+    helm:
+      values: |
+        spec:
+          clusterIssuer:
+            subscriptionID: {{ .Values.spec.clusterIssuer.subscriptionID | quote }}
+            resourceGroupName: {{ .Values.spec.clusterIssuer.resourceGroupName | quote }}
+            clientID: {{ .Values.spec.clusterIssuer.clientID | quote }}
+            hostedZoneName: {{ .Values.spec.clusterIssuer.hostedZoneName | quote }}
+            email: {{ .Values.spec.clusterIssuer.email | quote }}
+          alb:
+            subnetId: {{ .Values.spec.alb.subnetId | quote }}
+{{ include "azure.syncPolicy" (dict "syncOptions" (list "CreateNamespace=true" "RespectIgnoreDifferences=true" "ServerSideApply=true")) | indent 2 }}

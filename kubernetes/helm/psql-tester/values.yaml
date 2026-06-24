@@ -1,0 +1,25 @@
+psql:
+  fqdn: psql-dev-gitops.postgres.database.azure.com
+  clientId: 44444444-4444-4444-4444-444444444444
+  dbName: appdb
+  dbUser: uami-dev-psql-workload
+
+serviceAccount:
+  create: true
+  name: psql-sa
+
+service:
+  type: ClusterIP
+  port: 8080
+
+image:
+  repository: python
+  tag: 3.11-slim
+
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: apps-gw
+      namespace: default
+  hostnames:
+    - psql-tester.apps.example.com

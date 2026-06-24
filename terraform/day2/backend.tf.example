@@ -1,0 +1,9 @@
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-tfstate-example"
+    storage_account_name = "sttfstateexample"
+    container_name       = "tfstate-day2"
+    key                  = "dev.terraform.tfstate"
+    use_azuread_auth     = true
+  }
+}

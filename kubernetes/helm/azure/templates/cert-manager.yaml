@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+  {{- include "azure.finalizer" . | nindent 2 }}
+spec:
+  project: default
+  destination:
+    namespace: cert-manager
+    server: {{ .Values.spec.destination.server }}
+  source:
+    repoURL: oci://quay.io/jetstack/charts
+    chart: cert-manager
+    targetRevision: 1.19.4
+    helm:
+      releaseName: cert-manager
+      values: |
+        installCRDs: true
+        global:
+          commonLabels:
+            azure.workload.identity/use: "true"
+        serviceAccount:
+          annotations:
+            azure.workload.identity/client-id: {{ .Values.spec.clusterIssuer.clientID | quote }}
+{{ include "azure.syncPolicy" (dict "syncOptions" (list "CreateNamespace=true" "ServerSideApply=true")) | indent 2 }}
